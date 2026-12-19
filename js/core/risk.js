@@ -1,0 +1,4 @@
+const points={low:15,medium:30,high:45,critical:55}; const typePoints={sensitive_access:22,excessive_permission:35,privilege_escalation:38,cycle:24};
+export const severityFor = score => score>=80?'Critical':score>=60?'High':score>=35?'Medium':'Low';
+export function highestReachableSensitivity(graph,starts){let best='low';const rank={low:0,medium:1,high:2,critical:3},seen=new Set(starts),q=[...starts];for(let i=0;i<q.length;i++){const n=graph.nodes.get(q[i]);if(n?.type==='resource'&&rank[n.sensitivity||'medium']>rank[best])best=n.sensitivity||'medium';for(const to of graph.neighbors(q[i]))if(!seen.has(to)){seen.add(to);q.push(to);}}return best;}
+export function scoreFinding(graph,type,path,target){const node=graph.nodes.get(target);const sensitivity=type==='sensitive_access'?(node?.sensitivity||'medium'):highestReachableSensitivity(graph,[path[1]||path[0]]);return Math.min(100,points[sensitivity]+typePoints[type]+(path.length<=3?12:8));}

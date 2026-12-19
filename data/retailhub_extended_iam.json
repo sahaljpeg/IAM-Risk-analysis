@@ -1,0 +1,79 @@
+{
+  "users": [
+    {"id":"user_alex","name":"alex"},
+    {"id":"user_bianca","name":"bianca"},
+    {"id":"user_chris","name":"chris"},
+    {"id":"user_diana","name":"diana"},
+    {"id":"user_elliot","name":"elliot"},
+    {"id":"user_farrah","name":"farrah"},
+    {"id":"user_gabe","name":"gabe"},
+    {"id":"user_contract_temp","name":"contract_temp"}
+  ],
+  "roles": [
+    {"id":"role_frontend_dev","name":"Frontend Developer","is_admin":false},
+    {"id":"role_backend_dev","name":"Backend Developer","is_admin":false},
+    {"id":"role_data_analyst","name":"Data Analyst","is_admin":false},
+    {"id":"role_customer_support","name":"Customer Support","is_admin":false},
+    {"id":"role_finance_ops","name":"Finance Operations","is_admin":false},
+    {"id":"role_platform_admin","name":"Platform Administrator","is_admin":true}
+  ],
+  "services": [
+    {"id":"svc_api_gateway","name":"API Gateway"},
+    {"id":"svc_orders_lambda","name":"Orders Lambda"},
+    {"id":"svc_reporting","name":"Reporting Service"},
+    {"id":"svc_object_store","name":"Object Storage"},
+    {"id":"svc_payments","name":"Payments Service"}
+  ],
+  "resources": [
+    {"id":"res_customer_pii","name":"Customer PII Database","sensitivity":"critical"},
+    {"id":"res_payment_tokens","name":"Payment Token Vault","sensitivity":"critical"},
+    {"id":"res_payroll","name":"Payroll Database","sensitivity":"high"},
+    {"id":"res_orders","name":"Orders Database","sensitivity":"high"},
+    {"id":"res_sales_reports","name":"Sales Reports","sensitivity":"medium"},
+    {"id":"res_product_assets","name":"Product Assets","sensitivity":"low"}
+  ],
+  "permissions": [
+    {"id":"p01","source":"user_alex","target":"role_frontend_dev","action":"AssumeRole","cost":2,"weight":1,"required":true},
+    {"id":"p02","source":"user_bianca","target":"role_backend_dev","action":"AssumeRole","cost":2,"weight":1,"required":true},
+    {"id":"p03","source":"user_chris","target":"role_data_analyst","action":"AssumeRole","cost":2,"weight":1,"required":true},
+    {"id":"p04","source":"user_diana","target":"role_customer_support","action":"AssumeRole","cost":2,"weight":1,"required":true},
+    {"id":"p05","source":"user_elliot","target":"role_finance_ops","action":"AssumeRole","cost":2,"weight":1,"required":true},
+    {"id":"p06","source":"user_farrah","target":"role_platform_admin","action":"AssumeRole","cost":2,"weight":1,"required":true},
+    {"id":"p07","source":"user_gabe","target":"role_data_analyst","action":"AssumeRole","cost":2,"weight":1,"required":true},
+    {"id":"p08","source":"user_contract_temp","target":"role_frontend_dev","action":"AssumeRole","cost":3,"weight":1,"required":false},
+    {"id":"p09","source":"role_frontend_dev","target":"svc_api_gateway","action":"UpdateAPI","cost":5,"weight":2,"required":false},
+    {"id":"p10","source":"svc_api_gateway","target":"svc_orders_lambda","action":"InvokeFunction","cost":4,"weight":2,"required":false},
+    {"id":"p11","source":"svc_orders_lambda","target":"res_orders","action":"WriteDatabase","cost":5,"weight":2,"required":true},
+    {"id":"p12","source":"role_backend_dev","target":"svc_orders_lambda","action":"UpdateFunction","cost":6,"weight":2,"required":false},
+    {"id":"p13","source":"role_backend_dev","target":"role_platform_admin","action":"AssumeRole","cost":4,"weight":1,"required":false},
+    {"id":"p14","source":"role_platform_admin","target":"role_backend_dev","action":"AssumeRole","cost":3,"weight":1,"required":false},
+    {"id":"p15","source":"role_platform_admin","target":"res_customer_pii","action":"ReadDatabase","cost":6,"weight":2,"required":false},
+    {"id":"p16","source":"role_platform_admin","target":"res_payment_tokens","action":"ReadSecrets","cost":7,"weight":2,"required":false},
+    {"id":"p17","source":"role_platform_admin","target":"res_payroll","action":"ReadDatabase","cost":4,"weight":2,"required":true},
+    {"id":"p18","source":"role_data_analyst","target":"svc_reporting","action":"RunReport","cost":3,"weight":2,"required":true},
+    {"id":"p19","source":"svc_reporting","target":"res_sales_reports","action":"ReadDatabase","cost":3,"weight":2,"required":true},
+    {"id":"p20","source":"role_data_analyst","target":"res_customer_pii","action":"ReadDatabase","cost":4,"weight":2,"required":false},
+    {"id":"p21","source":"role_customer_support","target":"svc_object_store","action":"AdminAccess","cost":6,"weight":1,"required":false},
+    {"id":"p22","source":"svc_object_store","target":"res_product_assets","action":"ReadObject","cost":2,"weight":2,"required":true},
+    {"id":"p23","source":"role_customer_support","target":"res_customer_pii","action":"ReadDatabase","cost":5,"weight":2,"required":false},
+    {"id":"p24","source":"role_finance_ops","target":"svc_payments","action":"ManagePayments","cost":4,"weight":2,"required":true},
+    {"id":"p25","source":"svc_payments","target":"res_payment_tokens","action":"ReadSecrets","cost":5,"weight":2,"required":false},
+    {"id":"p26","source":"role_finance_ops","target":"role_platform_admin","action":"AssumeRole","cost":4,"weight":1,"required":false},
+    {"id":"p27","source":"role_frontend_dev","target":"role_backend_dev","action":"AssumeRole","cost":4,"weight":1,"required":false},
+    {"id":"p28","source":"role_backend_dev","target":"role_frontend_dev","action":"AssumeRole","cost":3,"weight":1,"required":false},
+    {"id":"p29","source":"role_frontend_dev","target":"res_product_assets","action":"WriteObject","cost":3,"weight":2,"required":true},
+    {"id":"p30","source":"role_backend_dev","target":"res_orders","action":"ReadDatabase","cost":3,"weight":2,"required":true},
+    {"id":"p31","source":"role_platform_admin","target":"svc_reporting","action":"AdminAccess","cost":7,"weight":1,"required":false},
+    {"id":"p32","source":"svc_reporting","target":"res_customer_pii","action":"ExportData","cost":6,"weight":2,"required":false}
+  ],
+  "sensitive_resources": ["res_customer_pii","res_payment_tokens","res_payroll","res_orders"],
+  "business_requirements": [
+    {"source":"user_alex","target":"res_product_assets","description":"Frontend developer publishes product images."},
+    {"source":"user_bianca","target":"res_orders","description":"Backend developer maintains order data."},
+    {"source":"user_chris","target":"res_sales_reports","description":"Analyst prepares sales reports."},
+    {"source":"user_diana","target":"res_product_assets","description":"Support updates product assets."},
+    {"source":"user_elliot","target":"res_payment_tokens","description":"Finance operations reconciles payments."},
+    {"source":"user_farrah","target":"res_payroll","description":"Platform administrator processes payroll."}
+  ],
+  "_meta": {"datasetName":"RetailHub Extended IAM","source_format":"json","defaulted_fields":[],"warnings":[]}
+}

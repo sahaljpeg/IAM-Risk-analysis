@@ -1,0 +1,2 @@
+import { buildGraph } from './graph.js'; import { analyze } from './analyzer.js'; import { optimize } from './optimizer.js';
+export function runAnalysis(dataset){const graph=buildGraph(dataset),before=analyze(graph,dataset),plan=optimize(dataset,before),after=analyze(plan.graph,dataset);const total=before.reduce((n,f)=>n+f.score,0),remaining=after.reduce((n,f)=>n+f.score,0);return{graph,before,plan,after,total,remaining,reduction:total?((total-remaining)/total*100):0};}

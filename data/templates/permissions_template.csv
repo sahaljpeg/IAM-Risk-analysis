@@ -1,0 +1,5 @@
+source,target,action,cost,weight,required,source_type,target_type,sensitivity,sensitive
+alice,Developer,AssumeRole,2,1,true,user,role,,
+Developer,App Service,UpdateFunction,6,2,false,role,service,,
+App Service,Customer Database,ReadDatabase,5,2,false,service,resource,critical,true
+bob,Support,AssumeRole,2,1,true,user,role,,
